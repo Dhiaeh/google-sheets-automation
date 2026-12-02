@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Now — Fast Delivery Across All 69 Wilayas</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --bg: #f3f6f8;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --error: #dc2626;
+      --success: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+
+    .container { max-width: 520px; margin: 0 auto; }
+
+    .hero { text-align: center; margin-bottom: 20px; }
+
+    .badge {
+      display: inline-block; background: #ccfbf1; color: var(--primary);
+      font-weight: 700; font-size: 12px; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+
+    .hero h1 { font-size: 26px; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: 15px; }
+
+    .card {
+      background: var(--card); border-radius: 16px; padding: 24px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+    }
+
+    .field { margin-bottom: 18px; }
+    label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+
+    input[type="text"], input[type="tel"], select {
+      width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 15px; background: #fff; color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    .delivery-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .option-card { position: relative; cursor: pointer; }
+    .option-card input { position: absolute; opacity: 0; pointer-events: none; }
+
+    .option-box {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 14px 10px; border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: 14px; font-weight: 600; transition: all 0.2s; background: #fff;
+    }
+
+    .option-box span { font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+
+    .option-card input:checked + .option-box {
+      border-color: var(--primary); background: #f0fdfa; color: var(--primary);
+    }
+
+    #addressField { display: none; animation: fadeIn 0.25s ease; }
+    #addressField.visible { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    button[type="submit"] {
+      width: 100%; padding: 14px; background: var(--primary); color: #fff;
+      border: none; border-radius: 10px; font-size: 16px; font-weight: 700;
+      cursor: pointer; transition: background 0.2s, opacity 0.2s;
+    }
+
+    button[type="submit"]:hover { background: var(--primary-hover); }
+    button[type="submit"]:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .status {
+      margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+      font-size: 14px; font-weight: 500; display: none;
+    }
+
+    .status.success { display: block; background: #dcfce7; color: #166534; }
+    .status.error { display: block; background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <header class="hero">
+      <div class="badge">Cash On Delivery • 69 Wilayas</div>
+      <h1>Order Your Product Now</h1>
+      <p>Fill in your information below and we will contact you shortly to confirm your order.</p>
+    </header>
+
+    <section class="card">
+      <form id="orderForm">
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="e.g. Mohamed Benali" required />
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="e.g. 0550 12 34 56" required />
+        </div>
+
+        <div class="field">
+          <label for="wilaya">Wilaya (69 Wilayas)</label>
+          <select id="wilaya" name="wilaya" required>
+            <option value="" disabled selected>-- Select your Wilaya --</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Delivery Method</label>
+          <div class="delivery-options">
+            <label class="option-card">
+              <input type="radio" name="deliveryType" value="Office (Stop Desk)" checked />
+              <div class="option-box">
+                🏢 To Office
+                <span>Stop Desk pickup</span>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="radio" name="deliveryType" value="House (Home Delivery)" />
+              <div class="option-box">
+                🏠 To House
+                <span>Home delivery</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="field" id="addressField">
+          <label for="address">Exact Address</label>
+          <input type="text" id="address" name="address" placeholder="Commune, neighborhood, street / building..." />
+        </div>
+
+        <button type="submit" id="submitBtn">Confirm Order</button>
+        <div id="statusMsg" class="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // YOUR GOOGLE SCRIPT URL
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwW9zCL5iVpwEJXyW4DnTIZiiBs-_iVBGcYxxtfd1ZWXl7X4-duDfi29u_vp8clH2l8yg/exec";
+
+    const WILAYAS_69 = [
+      "01 - Adrar (أدرار)", "02 - Chlef (الشلف)", "03 - Laghouat (الأغواط)", "04 - Oum El Bouaghi (أم البواقي)",
+      "05 - Batna (باتنة)", "06 - Béjaïa (بجاية)", "07 - Biskra (بسكرة)", "08 - Béchar (بشار)",
+      "09 - Blida (البليدة)", "10 - Bouira (البويرة)", "11 - Tamanrasset (تمنراست)", "12 - Tébessa (تبسة)",
+      "13 - Tlemcen (تلمسان)", "14 - Tiaret (تيارت)", "15 - Tizi Ouzou (تيزي وزو)", "16 - Alger (الجزائر)",
+      "17 - Djelfa (الجلفة)", "18 - Jijel (جيجل)", "19 - Sétif (سطيف)", "20 - Saïda (سعيدة)",
+      "21 - Skikda (سكيكدة)", "22 - Sidi Bel Abbès (سيدي بلعباس)", "23 - Annaba (عنابة)", "24 - Guelma (قالمة)",
+      "25 - Constantine (قسنطينة)", "26 - Médéa (المدية)", "27 - Mostaganem (مستغانم)", "28 - M'Sila (المسيلة)",
+      "29 - Mascara (معسكر)", "30 - Ouargla (ورقلة)", "31 - Oran (وهران)", "32 - El Bayadh (البيض)",
+      "33 - Illizi (إليزي)", "34 - Bordj Bou Arréridj (برج بوعريريج)", "35 - Boumerdès (بومرداس)", "36 - El Tarf (الطارف)",
+      "37 - Tindouf (تندوف)", "38 - Tissemsilt (تيسمسيلت)", "39 - El Oued (الوادي)", "40 - Khenchela (خنشلة)",
+      "41 - Souk Ahras (سوق أهراس)", "42 - Tipaza (تيبازة)", "43 - Mila (ميلة)", "44 - Aïn Defla (عين الدفلى)",
+      "45 - Naâma (النعامة)", "46 - Aïn Témouchent (عين تموشنت)", "47 - Ghardaïa (غرداية)", "48 - Relizane (غليزان)",
+      "49 - Timimoun (تيميمون)", "50 - Bordj Badji Mokhtar (برج باجي مختار)", "51 - Ouled Djellal (أولاد جلال)", "52 - Béni Abbès (بني عباس)",
+      "53 - In Salah (عين صالح)", "54 - In Guezzam (عين قزام)", "55 - Touggourt (تقرت)", "56 - Djanet (جانت)",
+      "57 - El M'Ghair (المغير)", "58 - El Meniaa (المنيعة)", "59 - Aflou (أفلو)", "60 - Barika (بريكة)",
+      "61 - El Kantara (القنطرة)", "62 - Bir El Ater (بئر العاتر)", "63 - El Aricha (العريشة)", "64 - Ksar Chellala (قصر الشلالة)",
+      "65 - Aïn Ouessara (عين وسارة)", "66 - Messaad (مسعد)", "67 - Ksar El Boukhari (قصر البخاري)", "68 - Bou Saâda (بوسعادة)",
+      "69 - El Abiodh Sidi Cheikh (الأبيض سيدي الشيخ)"
+    ];
+
+    const wilayaSelect = document.getElementById("wilaya");
+    WILAYAS_69.forEach((w) => {
+      const opt = document.createElement("option");
+      opt.value = w;
+      opt.textContent = w;
+      wilayaSelect.appendChild(opt);
+    });
+
+    const deliveryRadios = document.querySelectorAll('input[name="deliveryType"]');
+    const addressField = document.getElementById("addressField");
+    const addressInput = document.getElementById("address");
+
+    function updateAddressVisibility() {
+      const selected = document.querySelector('input[name="deliveryType"]:checked').value;
+      if (selected.startsWith("House")) {
+        addressField.classList.add("visible");
+        addressInput.required = true;
+      } else {
+        addressField.classList.remove("visible");
+        addressInput.required = false;
+        addressInput.value = "";
+      }
+    }
+
+    deliveryRadios.forEach((radio) => {
+      radio.addEventListener("change", updateAddressVisibility);
+    });
+
+    const form = document.getElementById("orderForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusMsg.className = "status";
+      statusMsg.textContent = "";
+
+      const rawPhone = document.getElementById("phone").value.replace(/[\s.-]/g, "");
+      if (!/^0[2-7]\d{8}$/.test(rawPhone)) {
+        statusMsg.className = "status error";
+        statusMsg.textContent = "Please enter a valid 10-digit Algerian phone number (e.g. 0550123456).";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending order...";
+
+      // We use URLSearchParams to ensure Google Sheets reads the data perfectly
+      const formData = new URLSearchParams();
+      formData.append("name", document.getElementById("name").value);
+      formData.append("phone", rawPhone);
+      formData.append("wilaya", document.getElementById("wilaya").value);
+      formData.append("deliveryType", document.querySelector('input[name="deliveryType"]:checked').value);
+      
+      const addressVal = document.getElementById("address").value;
+      formData.append("address", addressVal ? addressVal : "Office (Stop Desk)");
+
+      try {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          body: formData,
+          headers: { "Content-Type": "application/x-www-form-urlencoded" }
+        });
+        
+        const result = await response.json();
+
+        if (result.status === "success") {
+          statusMsg.className = "status success";
+          statusMsg.textContent = "Thank you! Your order has been received. We will call you soon to confirm.";
+          form.reset();
+          updateAddressVisibility();
+        } else {
+          throw new Error(result.message);
+        }
+      } catch (error) {
+        statusMsg.className = "status error";
+        statusMsg.textContent = "Connection error. Please try again.";
+        console.error(error);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Confirm Order";
+      }
+    });
+  </script>
+</body>
+</html>
